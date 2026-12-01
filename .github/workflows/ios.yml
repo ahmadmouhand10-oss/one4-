@@ -1,0 +1,47 @@
+name: ONE4K iOS Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    defaults:
+      run:
+        working-directory: ONE4K-iOS
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Project
+        run: xcodegen generate
+
+      - name: Build iOS
+        run: |
+          xcodebuild \
+            -project ONE4K.xcodeproj \
+            -scheme ONE4K \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Create IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/ONE4K.app Payload/
+          zip -r ONE4K.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ONE4K-iOS-IPA
+          path: ONE4K-iOS/ONE4K.ipa
