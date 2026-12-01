@@ -1,0 +1,26 @@
+name: ONE4K
+
+options:
+  bundleIdPrefix: com.one4k
+  deploymentTarget:
+    iOS: "15.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+
+targets:
+  ONE4K:
+    type: application
+    platform: iOS
+    sources:
+      - path: ONE4K
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.one4k.ios
+        PRODUCT_NAME: ONE4K
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: ONE4K
+        CODE_SIGN_STYLE: Manual
